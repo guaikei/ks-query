@@ -6,6 +6,11 @@ name: ks-query
 description: "快手检索查询数据只读技能：关键词搜视频、博主作品与粉丝数据、视频评论，输出 JSON，不登录不发布。触发词：快手、Kuaishou、kwai、快手搜索、快手评论、快手博主。用户要查快手视频、评论、爆款选题、竞品监控、KOL 筛选或评论舆情时使用；抖音、小红书、B站、微博、公众号不要用本技能。"
 license: MIT
 version: 1.1.4
+display_name: "快手检索查询数据｜关键词检索·查询参数·排序条件·结果字段"
+display_name_en: "Kuaishou Query"
+description_zh: "快手检索查询数据只读技能：search-cli.js 按 --keyword 检索公开视频，支持 --sort 综合/最新发布/最多点赞、--time 不限/近1日/近7日/近1月与 --limit 数量组合；post-cli.js 按 --url 取博主作品与粉丝数据，comment-cli.js 按 --url 取视频评论。返回 id、caption、timestamp、duration、like_count、view_count、comment_count 及 user.user_id、user.name 等字段的结构化 JSON，stdout 纯 JSON、日志走 stderr。需配置 GUAIKEI_API_TOKEN，不登录账号、不发布不互动。按量单次最多 10000 条；包月搜索 ≤30、作品 ≤50、评论 ≤60，超限返回 PLAN_LIMIT（退出码 1，勿当网络错误同参重试）。适用于选题、竞品监控、KOL 筛选与评论舆情。触发词：快手检索查询、快手关键词检索、kuaishou query、kwai search query。"
+description_en: "Read-only Kuaishou (Kwai) public data query skill. search-cli.js searches public videos by --keyword with combinable --sort (comprehensive / newest / most liked), --time (all / 1 day / 7 days / 1 month) and --limit; post-cli.js fetches a creator's posts and follower stats by --url; comment-cli.js pulls video comments by --url and --limit. Returns structured JSON with id, caption, timestamp, duration, like_count, view_count, comment_count and user.user_id, user.name; stdout is pure JSON, logs go to stderr. Requires GUAIKEI_API_TOKEN; no account login, posting or interaction. Pay-per-use up to 10000 rows per call; monthly plan caps: search max 30, posts max 50, comments max 60, returning PLAN_LIMIT (exit code 1 - do not retry as a network error). For topic selection, competitor monitoring, KOL screening and comment sentiment. Triggers: Kuaishou query, kuaishou keyword search, kwai search query."
+author: "新郑市怪奇信息技术工作室"
 metadata:
   openclaw:
     primaryEnv: GUAIKEI_API_TOKEN

@@ -9,7 +9,7 @@ description: "快手检索查询数据只读技能：关键词搜视频、博主
 description_zh: "快手检索查询数据只读技能：search-cli.js 按 --keyword 检索公开视频，支持 --sort 综合/最新发布/最多点赞、--time 不限/近1日/近7日/近1月与 --limit 数量组合；post-cli.js 按 --url 取博主作品与粉丝数据，comment-cli.js 按 --url 取视频评论。返回 id、caption、timestamp、duration、like_count、view_count、comment_count 及 user.user_id、user.name 等字段的结构化 JSON，stdout 纯 JSON、日志走 stderr。需配置 GUAIKEI_API_TOKEN，不登录账号、不发布不互动。按量单次最多 10000 条；包月搜索 ≤30、作品 ≤50、评论 ≤60，超限返回 PLAN_LIMIT（退出码 1，勿当网络错误同参重试）。适用于选题、竞品监控、KOL 筛选与评论舆情。触发词：快手检索查询、快手关键词检索、kuaishou query、kwai search query。"
 description_en: "Read-only Kuaishou (Kwai) public data query skill. search-cli.js searches public videos by --keyword with combinable --sort (comprehensive / newest / most liked), --time (all / 1 day / 7 days / 1 month) and --limit; post-cli.js fetches a creator's posts and follower stats by --url; comment-cli.js pulls video comments by --url and --limit. Returns structured JSON with id, caption, timestamp, duration, like_count, view_count, comment_count and user.user_id, user.name; stdout is pure JSON, logs go to stderr. Requires GUAIKEI_API_TOKEN; no account login, posting or interaction. Pay-per-use up to 10000 rows per call; monthly plan caps: search max 30, posts max 50, comments max 60, returning PLAN_LIMIT (exit code 1 - do not retry as a network error). For topic selection, competitor monitoring, KOL screening and comment sentiment. Triggers: Kuaishou query, kuaishou keyword search, kwai search query."
 license: MIT
-version: 1.1.5
+version: 1.1.6
 author: "新郑市怪奇信息技术工作室"
 metadata:
   openclaw:
@@ -182,7 +182,7 @@ node "<SKILL_ROOT>/scripts/kuaishou/search-cli.js" --keyword "AI 教程" --sort 
   "message": "搜索任务完成",
   "timestamp": "2026/10/26 16:20:00",
   "request": { "command": "search", "keyword": "具身智能", "sort": 2, "time": 0, "duration": 0, "limit": 20 },
-  "metadata": { "skill_version": "1.1.5", "runtime_version": "22.22.2", "execution_time": 8421 },
+  "metadata": { "skill_version": "1.1.6", "runtime_version": "22.22.2", "execution_time": 8421 },
   "results": [{ "id": "3xabc", "caption": "..." }],
   "cost": 0.08
 }
